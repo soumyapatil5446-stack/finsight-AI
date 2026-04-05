@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>FinSight AI — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Cabinet+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#05080f;
+  --glass:rgba(255,255,255,0.04);
+  --glass-border:rgba(255,255,255,0.08);
+  --accent:#6ee7f7;
+  --accent2:#f472b6;
+  --text:#e2eaf5;
+  --muted:#4a6080;
+  --danger:#f87171;
+  --success:#4ade80;
+}
+body{
+  background:var(--bg);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:'Cabinet Grotesk',sans-serif;
+  overflow:hidden;
+  position:relative;
+}
+/* Animated gradient blobs */
+.blob{position:fixed;border-radius:50%;filter:blur(80px);opacity:0.18;animation:float 8s ease-in-out infinite;}
+.blob1{width:500px;height:500px;background:radial-gradient(circle,#6ee7f7,transparent);top:-150px;left:-150px;animation-delay:0s;}
+.blob2{width:400px;height:400px;background:radial-gradient(circle,#f472b6,transparent);bottom:-100px;right:-100px;animation-delay:-3s;}
+.blob3{width:300px;height:300px;background:radial-gradient(circle,#818cf8,transparent);top:50%;left:50%;animation-delay:-5s;}
+@keyframes float{0%,100%{transform:translateY(0) scale(1);}50%{transform:translateY(-30px) scale(1.05);}}
+
+/* Grid */
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:linear-gradient(rgba(110,231,247,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(110,231,247,0.03) 1px,transparent 1px);
+  background-size:60px 60px;pointer-events:none;
+}
+
+.auth-card{
+  position:relative;z-index:10;
+  background:var(--glass);
+  backdrop-filter:blur(24px);
+  -webkit-backdrop-filter:blur(24px);
+  border:1px solid var(--glass-border);
+  border-radius:24px;
+  padding:48px 40px;
+  width:100%;max-width:420px;
+  box-shadow:0 32px 80px rgba(0,0,0,0.5);
+  animation:cardIn .6s cubic-bezier(.22,.61,.36,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(32px) scale(.97);}to{opacity:1;transform:none;}}
+
+.logo{
+  font-family:'Clash Display',sans-serif;
+  font-size:1.8rem;font-weight:700;
+  text-align:center;margin-bottom:8px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.tagline{text-align:center;color:var(--muted);font-size:0.85rem;margin-bottom:36px;letter-spacing:.5px;}
+
+/* Tabs */
+.tabs{display:flex;background:rgba(255,255,255,0.04);border-radius:12px;padding:4px;margin-bottom:32px;}
+.tab{flex:1;padding:10px;text-align:center;border-radius:9px;cursor:pointer;font-size:0.85rem;font-weight:500;color:var(--muted);transition:all .2s;border:none;background:none;font-family:inherit;}
+.tab.active{background:rgba(110,231,247,0.12);color:var(--accent);border:1px solid rgba(110,231,247,0.2);}
+
+label{display:block;font-size:0.72rem;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;margin-top:18px;}
+input[type=text],input[type=email],input[type=password]{
+  width:100%;
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--glass-border);
+  color:var(--text);
+  font-family:'Cabinet Grotesk',sans-serif;
+  font-size:0.95rem;
+  padding:12px 16px;
+  border-radius:10px;
+  outline:none;
+  transition:border-color .2s,box-shadow .2s;
+}
+input:focus{border-color:rgba(110,231,247,0.4);box-shadow:0 0 0 3px rgba(110,231,247,0.08);}
+
+.submit-btn{
+  width:100%;margin-top:28px;
+  padding:14px;
+  background:linear-gradient(135deg,var(--accent),#38bdf8);
+  color:#050d18;
+  font-family:'Clash Display',sans-serif;
+  font-size:0.95rem;font-weight:700;
+  letter-spacing:1.5px;text-transform:uppercase;
+  border:none;border-radius:12px;cursor:pointer;
+  transition:all .2s;
+  position:relative;overflow:hidden;
+}
+.submit-btn::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .2s;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(110,231,247,0.3);}
+.submit-btn:hover::before{opacity:1;}
+.submit-btn:active{transform:none;}
+
+.error-msg{
+  margin-top:12px;padding:10px 14px;
+  background:rgba(248,113,113,0.1);border:1px solid rgba(248,113,113,0.25);
+  border-radius:8px;color:var(--danger);font-size:0.82rem;display:none;
+}
+.success-msg{
+  margin-top:12px;padding:10px 14px;
+  background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);
+  border-radius:8px;color:var(--success);font-size:0.82rem;display:none;
+}
+
+/* form panels */
+#register-form{display:none;}
+</style>
+</head>
+<body>
+<div class="blob blob1"></div>
+<div class="blob blob2"></div>
+<div class="blob blob3"></div>
+
+<div class="auth-card">
+  <div class="logo">FinSight AI</div>
+  <div class="tagline">AI-Powered Personal Finance Risk Advisor</div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="switchTab('login')">Login</button>
+    <button class="tab" onclick="switchTab('register')">Register</button>
+  </div>
+
+  <!-- Login -->
+  <div id="login-form">
+    <label>Username</label>
+    <input type="text" id="l-user" placeholder="your_username" autocomplete="username"/>
+    <label>Password</label>
+    <input type="password" id="l-pass" placeholder="••••••••" autocomplete="current-password"/>
+    <button class="submit-btn" onclick="doLogin()">Enter Dashboard →</button>
+    <div class="error-msg" id="l-err"></div>
+  </div>
+
+  <!-- Register -->
+  <div id="register-form">
+    <label>Username</label>
+    <input type="text" id="r-user" placeholder="choose_username"/>
+    <label>Email</label>
+    <input type="email" id="r-email" placeholder="you@email.com"/>
+    <label>Password</label>
+    <input type="password" id="r-pass" placeholder="min 6 characters"/>
+    <button class="submit-btn" onclick="doRegister()">Create Account →</button>
+    <div class="error-msg" id="r-err"></div>
+    <div class="success-msg" id="r-ok"></div>
+  </div>
+</div>
+
+<script>
+function switchTab(t) {
+  document.querySelectorAll('.tab').forEach((el,i)=>el.classList.toggle('active', (t==='login'&&i===0)||(t==='register'&&i===1)));
+  document.getElementById('login-form').style.display = t==='login'?'block':'none';
+  document.getElementById('register-form').style.display = t==='register'?'block':'none';
+}
+
+async function doLogin() {
+  const u = document.getElementById('l-user').value.trim();
+  const p = document.getElementById('l-pass').value;
+  const err = document.getElementById('l-err');
+  err.style.display='none';
+  const r = await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,password:p})});
+  const d = await r.json();
+  if(d.status==='ok') window.location.href='/';
+  else { err.textContent=d.message; err.style.display='block'; }
+}
+
+async function doRegister() {
+  const u = document.getElementById('r-user').value.trim();
+  const e = document.getElementById('r-email').value.trim();
+  const p = document.getElementById('r-pass').value;
+  const err = document.getElementById('r-err');
+  const ok = document.getElementById('r-ok');
+  err.style.display='none'; ok.style.display='none';
+  if(!u||!e||!p){err.textContent='All fields required';err.style.display='block';return;}
+  const r = await fetch('/api/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,email:e,password:p})});
+  const d = await r.json();
+  if(d.status==='ok') window.location.href='/';
+  else { err.textContent=d.message; err.style.display='block'; }
+}
+
+// Enter key support
+document.addEventListener('keydown', e => {
+  if(e.key==='Enter') {
+    if(document.getElementById('login-form').style.display!=='none') doLogin();
+    else doRegister();
+  }
+});
+</script>
+</body>
+</html>
